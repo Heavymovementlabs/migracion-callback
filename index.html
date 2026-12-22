@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Autorización Factorial</title>
+<style>body{font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px}textarea{width:100%;height:80px}</style>
+</head>
+<body>
+<h1>Autorización de Factorial</h1>
+<p id="estado"></p>
+<p>Copia este código y pégalo en el programa:</p>
+<textarea id="codigo" readonly></textarea>
+<p>State: <code id="state"></code></p>
+<script>
+const p = new URLSearchParams(location.search);
+const c = p.get('code') || '';
+const s = p.get('state') || '';
+const e = p.get('error') || '';
+document.getElementById('codigo').value = c;
+document.getElementById('state').textContent = s;
+document.getElementById('estado').textContent = e ? ('Error: ' + e) : (c ? 'Autorización recibida.' : 'No llegó ningún código. Vuelve a intentarlo desde el programa.');
+</script>
+</body>
+</html>
